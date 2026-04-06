@@ -1,0 +1,20 @@
+---
+interface Props {
+  src: string;
+  title?: string;
+}
+
+const { src, title } = Astro.props;
+---
+
+<div class="my-8">
+  {title && <p class="text-sm text-muted mb-2">{title}</p>}
+  <div class="aspect-video">
+    <iframe
+      src={src}
+      title={title || "Embedded video"}
+      class="w-full h-full border border-border"
+      allowfullscreen
+      loading="lazy"></iframe>
+  </div>
+</div>

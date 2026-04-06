@@ -1,0 +1,20 @@
+---
+const currentPath = Astro.url.pathname;
+---
+
+<header class="border-b border-border">
+  <nav class="max-w-2xl mx-auto px-6 py-4 flex items-center justify-between">
+    <a href="/" class="text-lg font-semibold hover:opacity-70 transition-opacity">
+      Abhinav Johri
+    </a>
+    <a
+      href="/blog"
+      class:list={[
+        "text-sm hover:opacity-70 transition-opacity",
+        currentPath.startsWith("/blog") ? "underline underline-offset-4" : "",
+      ]}
+    >
+      Blog
+    </a>
+  </nav>
+</header>
