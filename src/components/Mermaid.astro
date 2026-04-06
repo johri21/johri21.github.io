@@ -1,0 +1,24 @@
+---
+// Client-side Mermaid diagram renderer.
+// Usage in MDX: <Mermaid>graph TD; A-->B</Mermaid>
+---
+
+<div class="mermaid-wrapper my-8">
+  <pre class="mermaid not-prose">
+    <slot />
+  </pre>
+</div>
+
+<script>
+  import mermaid from "mermaid";
+
+  // Guard against multiple initializations on the same page
+  if (!(window as any).__mermaid_initialized) {
+    (window as any).__mermaid_initialized = true;
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: "neutral",
+      fontFamily: "Inter, sans-serif",
+    });
+  }
+</script>

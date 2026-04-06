@@ -1,0 +1,36 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  pubDate: Date;
+  tags: string[];
+  slug: string;
+}
+
+const { title, description, pubDate, tags, slug } = Astro.props;
+
+const formattedDate = pubDate.toLocaleDateString("en-US", {
+  year: "numeric",
+  month: "long",
+  day: "numeric",
+});
+---
+
+<article>
+  <time class="text-sm text-muted" datetime={pubDate.toISOString()}>
+    {formattedDate}
+  </time>
+  <h2 class="text-lg font-semibold mt-1">
+    <a href={`/blog/${slug}/`} class="hover:opacity-70 transition-opacity">
+      {title}
+    </a>
+  </h2>
+  <p class="text-base text-muted mt-1">{description}</p>
+  {tags.length > 0 && (
+    <div class="flex gap-2 mt-2">
+      {tags.map((tag) => (
+        <span class="text-sm text-muted">#{tag}</span>
+      ))}
+    </div>
+  )}
+</article>

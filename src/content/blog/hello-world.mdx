@@ -1,0 +1,51 @@
+---
+title: "Hello World: Building This Blog with Astro"
+description: "A first post demonstrating code blocks, Mermaid diagrams, and embedded media in Astro with MDX."
+pubDate: 2026-04-05
+tags: ["astro", "meta"]
+draft: false
+---
+
+import Mermaid from "../../components/Mermaid.astro";
+import Video from "../../components/Video.astro";
+
+Welcome to my new blog, rebuilt from the ground up with [Astro](https://astro.build).
+
+## Why Astro?
+
+Astro ships zero JavaScript by default, making it perfect for content-heavy sites.
+It supports MDX out of the box, so I can mix Markdown with interactive components.
+
+## Code Highlighting
+
+Syntax highlighting is powered by Shiki. Here's a TypeScript example:
+
+```typescript
+interface BlogPost {
+  title: string;
+  pubDate: Date;
+  tags: string[];
+}
+
+function formatDate(date: Date): string {
+  return date.toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
+}
+```
+
+## Architecture Diagram
+
+<Mermaid>
+graph TD
+    A[Write MDX] --> B[Astro Build]
+    B --> C[Static HTML]
+    C --> D[GitHub Pages]
+    D --> E[abhinavjohri.com]
+</Mermaid>
+
+## What's Next
+
+More posts on systems design, software architecture, and lessons learned.
